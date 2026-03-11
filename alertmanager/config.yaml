@@ -1,0 +1,10 @@
+route:
+  receiver: 'telegram'
+
+receivers:
+  - name: 'telegram'
+    telegram_configs:
+      - send_resolved: true
+        message: '{{ template "telegram.default.message" .}}'
+        bot_token_file: '/etc/alertmanager/bot_token'
+        chat_id: -4224210696

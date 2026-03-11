@@ -1,0 +1,20 @@
+groups:
+- name: targets
+  rules:
+    - alert: app_metrics_absent
+      expr: absent(rails_requests_total) == 1
+      for: 15s
+      labels:
+        severity: critical
+      annotations:
+        summary: "Monitor service non-operational"
+        description: "Service {{ $labels.instance }} is down."
+
+    - alert: ecs_metrics_absent
+      expr: absent(node_load1{instance=~"api.reagent.pro:9100"}) == 1
+      for: 15s
+      labels:
+        severity: critical
+      annotations:
+        summary: "ECS metrics unavailable"
+        description: "Service {{ $labels.instance }} is down."

@@ -1,2 +1,2 @@
-# grafana
-Basic settings for Grafana
+# grafana-prometheus-alertmanager
+
